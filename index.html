@@ -39,6 +39,64 @@
       color: var(--text);
       line-height: 1.6;
     }
+
+    .top-nav {
+      background: #0b5d56;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .top-nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #5eead4;
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.88);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+    }
+    .nav-links a.active {
+      background: #fff;
+      color: #0f766e;
+    }
+
     header {
       background: linear-gradient(135deg, #0f766e, #115e59);
       color: #fff;
@@ -126,6 +184,17 @@
   </style>
 </head>
 <body>
+  <nav class="top-nav" aria-label="Navigasi utama">
+    <div class="top-nav-inner">
+      <a class="brand" href="https://findestimate.github.io/"><span class="brand-dot"></span>Find Estimate FES</a>
+      <div class="nav-links">
+        <a href="https://findestimate.github.io/" class="">Home</a>
+        <a href="https://findestimate.github.io/katalog-bahan-furniture/" class="">Material & Furniture</a>
+        <a href="https://findestimate.github.io/katalog-hardware-komputer/" class="">Hardware Komputer</a>
+        <a href="https://findestimate.github.io/fes-docs/" class="active">Pusat Bantuan</a>
+      </div>
+    </div>
+  </nav>
   <header>
     <h1>Pusat Bantuan Find Estimate FES</h1>
     <p>Panduan lengkap penggunaan aplikasi estimasi material, manajemen proyek, dokumen bisnis, tim, dan akun pada Android &amp; Windows.</p>
