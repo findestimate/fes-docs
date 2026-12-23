@@ -3,335 +3,659 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pusat Bantuan — Find Estimate FES</title>
+  <title>Pusat Bantuan &amp; FAQ — Find Estimate FES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --accent: #0f766e;
-      --accent-soft: #ccfbf1;
-      --code-bg: #f1f5f9;
-      --warn-bg: #fef3c7;
-      --warn-border: #f59e0b;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0b1220;
-        --surface: #111a2c;
-        --text: #e2e8f0;
-        --muted: #94a3b8;
-        --border: #243047;
-        --accent: #2dd4bf;
-        --accent-soft: #134e4a;
-        --code-bg: #1e293b;
-        --warn-bg: #451a03;
-        --warn-border: #d97706;
-      }
+      --bg: #f6f4ef;
+      --bg-card: #ffffff;
+      --ink: #161d26;
+      --ink-soft: #4e5968;
+      --ink-mute: #768191;
+      --line: #e4dfd4;
+      --line-strong: #d2cbbe;
+      --accent: #0f5c59;
+      --accent-dark: #0a4240;
+      --accent-soft: #e3f2f0;
+      --warn-bg: #fff8e6;
+      --warn-border: #d9822b;
+      --warn-ink: #6e3d0a;
+      --info-bg: #eef5fb;
+      --info-border: #2b6cb0;
+      --info-ink: #1e4270;
+      --code-bg: #f1eee8;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow-sm: 0 2px 8px rgba(22, 29, 38, 0.04);
+      --shadow-md: 0 12px 30px rgba(22, 29, 38, 0.07);
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
+    h1, h2, h3, .brand-name {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+    a { color: var(--accent-dark); text-decoration: none; }
 
-    .top-nav {
-      background: #0b5d56;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
+    /* Topbar */
+    .topbar {
       position: sticky;
       top: 0;
       z-index: 50;
+      background: rgba(246, 244, 239, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
     }
-    .top-nav-inner {
-      max-width: 1180px;
+    .topbar-inner {
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 0.65rem 1rem;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
+      gap: 16px;
     }
     .brand {
-      color: #fff;
-      font-weight: 800;
-      font-size: 1rem;
-      text-decoration: none;
-      letter-spacing: 0.01em;
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
+      gap: 10px;
+      flex-shrink: 0;
+      color: var(--ink);
     }
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      background: #5eead4;
-      display: inline-block;
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      box-shadow: 0 4px 12px rgba(15, 92, 89, 0.22);
+    }
+    .brand-name {
+      font-weight: 700;
+      font-size: 15px;
     }
     .nav-links {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
-    .nav-links a {
-      color: rgba(255,255,255,0.88);
-      text-decoration: none;
-      font-size: 0.85rem;
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-pill {
+      white-space: nowrap;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+    }
+    .nav-pill:hover {
+      color: var(--ink);
+      background: rgba(255,255,255,0.75);
+      border-color: var(--line);
+    }
+    .nav-pill.active {
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      border-color: rgba(15,92,89,0.12);
       font-weight: 600;
-      padding: 0.35rem 0.7rem;
-      border-radius: 8px;
-      transition: background 0.15s, color 0.15s;
-    }
-    .nav-links a:hover {
-      background: rgba(255,255,255,0.14);
-      color: #fff;
-    }
-    .nav-links a.active {
-      background: #fff;
-      color: #0f766e;
     }
 
-    header {
-      background: linear-gradient(135deg, #0f766e, #115e59);
-      color: #fff;
-      padding: 36px 20px;
-      text-align: center;
-    }
-    header h1 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2.2rem); }
-    header p { margin: 0 auto; max-width: 680px; opacity: .92; }
-    .layout {
-      max-width: 1120px;
+    /* Container */
+    .container {
+      max-width: 1220px;
       margin: 0 auto;
-      padding: 24px 16px 60px;
+      padding: 0 20px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      margin: 24px 0 22px;
+      padding: 36px 34px;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(255,255,255,0.55) 0%, transparent 45%),
+        linear-gradient(135deg, #ffffff 0%, var(--accent-soft) 100%);
+      border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(22,29,38,0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(22,29,38,0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: linear-gradient(to left, rgba(0,0,0,0.5), transparent 70%);
+      -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,0.5), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.85);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-dark);
+      margin-bottom: 14px;
+    }
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 4vw, 36px);
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .hero p {
+      margin: 0;
+      font-size: 15.5px;
+      color: var(--ink-soft);
+      max-width: 660px;
+    }
+    .hero-search {
+      margin-top: 20px;
+      max-width: 480px;
+      position: relative;
+    }
+    .hero-search svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--ink-mute);
+      pointer-events: none;
+    }
+    .hero-search input {
+      width: 100%;
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255,255,255,0.95);
+      padding: 0 14px 0 42px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-search input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(15,92,89,0.14);
+    }
+
+    /* Layout */
+    .layout {
       display: grid;
-      grid-template-columns: 240px 1fr;
+      grid-template-columns: 260px 1fr;
       gap: 24px;
+      align-items: start;
     }
-    @media (max-width: 820px) {
-      .layout { grid-template-columns: 1fr; }
-      nav { position: static !important; }
-    }
-    nav {
+    .toc {
       position: sticky;
-      top: 16px;
-      align-self: start;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+      top: 84px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-sm);
     }
-    nav strong { display: block; margin-bottom: 8px; font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-    nav a {
-      display: block;
-      padding: 6px 8px;
-      border-radius: 8px;
-      color: var(--text);
-      text-decoration: none;
-      font-size: .92rem;
+    .toc-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-mute);
+      margin: 0 0 10px 8px;
     }
-    nav a:hover { background: var(--accent-soft); color: var(--accent); }
-    main { display: flex; flex-direction: column; gap: 18px; }
-    section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px 24px;
-      scroll-margin-top: 16px;
+    .toc a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      transition: all 0.15s ease;
     }
-    h2 { margin: 0 0 10px; font-size: 1.25rem; color: var(--accent); }
-    h3 { margin: 16px 0 6px; font-size: 1rem; }
-    ul, ol { margin: 6px 0 0; padding-left: 20px; }
-    li { margin-bottom: 6px; }
+    .toc a:hover {
+      background: #f2efe9;
+      color: var(--ink);
+    }
+    .toc a.current {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+    .toc-num {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #f2efe9;
+      color: var(--ink-soft);
+      flex-shrink: 0;
+    }
+    .toc a.current .toc-num {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+    section.doc-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 86px;
+      transition: border-color 0.16s ease;
+    }
+    section.doc-card.hidden-by-search { display: none; }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .sec-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    h2 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--ink);
+    }
+    .doc-card p {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+    }
+    ul, ol {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+    }
+    li { margin-bottom: 8px; }
+    li strong { color: var(--ink); }
     code {
       background: var(--code-bg);
-      padding: 2px 6px;
-      border-radius: 5px;
-      font-size: .88em;
+      color: var(--ink);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.88em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
+
     .callout {
-      margin-top: 12px;
-      padding: 12px 14px;
+      margin-top: 14px;
+      padding: 14px 16px;
       border-left: 4px solid var(--warn-border);
       background: var(--warn-bg);
-      border-radius: 6px;
-      font-size: .93rem;
+      color: var(--warn-ink);
+      border-radius: 10px;
+      font-size: 13.8px;
+      line-height: 1.55;
+    }
+    .callout.info {
+      border-left-color: var(--info-border);
+      background: var(--info-bg);
+      color: var(--info-ink);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
     }
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 10px;
-      font-size: .92rem;
+      font-size: 13.8px;
     }
     th, td {
-      border: 1px solid var(--border);
-      padding: 8px 10px;
+      padding: 11px 14px;
       text-align: left;
       vertical-align: top;
+      border-bottom: 1px solid var(--line);
     }
-    th { background: var(--code-bg); }
-    footer {
+    tr:last-child td { border-bottom: none; }
+    th {
+      background: #f4f1ea;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .empty-search {
+      display: none;
+      background: var(--bg-card);
+      border: 1px dashed var(--line-strong);
+      border-radius: 20px;
+      padding: 36px 24px;
       text-align: center;
-      color: var(--muted);
-      font-size: .86rem;
-      padding: 0 16px 40px;
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 20px 38px;
+      color: var(--ink-mute);
+      font-size: 12.5px;
+    }
+    .footer-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 14px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+    .footer-links a:hover { color: var(--accent-dark); }
+
+    @media (max-width: 880px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; }
+      .topbar-inner { flex-direction: column; align-items: flex-start; gap: 10px; }
+      .nav-links { width: 100%; }
+      .hero { padding: 26px 22px; border-radius: 20px; }
+      section.doc-card { padding: 22px 20px; }
     }
   </style>
 </head>
 <body>
-  <nav class="top-nav" aria-label="Navigasi utama">
-    <div class="top-nav-inner">
-      <a class="brand" href="https://findestimate.github.io/"><span class="brand-dot"></span>Find Estimate FES</a>
-      <div class="nav-links">
-        <a href="https://findestimate.github.io/" class="">Home</a>
-        <a href="https://findestimate.github.io/katalog-bahan-furniture/" class="">Material & Furniture</a>
-        <a href="https://findestimate.github.io/katalog-hardware-komputer/" class="">Hardware Komputer</a>
-        <a href="https://findestimate.github.io/fes-docs/" class="active">Pusat Bantuan</a>
-      </div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://findestimate.github.io/">
+        <span class="brand-mark">FES</span>
+        <span class="brand-name">Find Estimate FES</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a class="nav-pill" href="https://findestimate.github.io/">Home</a>
+        <a class="nav-pill" href="https://findestimate.github.io/katalog-bahan-furniture/">Material &amp; Furniture</a>
+        <a class="nav-pill" href="https://findestimate.github.io/katalog-hardware-komputer/">Hardware Komputer</a>
+        <a class="nav-pill" href="https://findestimate.github.io/katalog-robotik-cnc/">Robotik &amp; CNC</a>
+        <a class="nav-pill active" href="https://findestimate.github.io/fes-docs/">Pusat Bantuan</a>
+      </nav>
     </div>
-  </nav>
-  <header>
-    <h1>Pusat Bantuan Find Estimate FES</h1>
-    <p>Panduan lengkap penggunaan aplikasi estimasi material, manajemen proyek, dokumen bisnis, tim, dan akun pada Android &amp; Windows.</p>
   </header>
 
-  <div class="layout">
-    <nav>
-      <strong>Daftar Panduan</strong>
-      <a href="#mulai">1. Memulai Cepat</a>
-      <a href="#proyek">2. Proyek, Status &amp; Folder</a>
-      <a href="#bisnis">3. Business Profile &amp; Tim</a>
-      <a href="#dokumen">4. Dokumen Bisnis &amp; Kontra Bon</a>
-      <a href="#cetak">5. Pajak, Penomoran &amp; Cetak</a>
-      <a href="#kuota">6. Kuota, Iklan Reward &amp; Pro</a>
-      <a href="#chat">7. Chat Dukungan &amp; Notifikasi</a>
-      <a href="#keamanan">8. Keamanan, Data &amp; Bug</a>
-    </nav>
-
-    <main>
-      <section id="mulai">
-        <h2>1. Memulai Cepat</h2>
-        <ul>
-          <li><strong>Android &amp; Windows:</strong> Masuk menggunakan email terdaftar atau <em>Google Sign-In</em>.</li>
-          <li><strong>Profil Aktif:</strong> Anda dapat beralih antara <strong>Akun Utama (Personal)</strong> dan <strong>Business Profile</strong> melalui pilihan profil di bagian atas aplikasi.</li>
-          <li><strong>Pembaruan Aplikasi:</strong> Jika versi baru tersedia, banner pembaruan otomatis muncul di bagian atas layar.</li>
-        </ul>
-      </section>
-
-      <section id="proyek">
-        <h2>2. Proyek, Status Kerja, Folder &amp; Arsip</h2>
-        <ul>
-          <li><strong>Folder &amp; Sub-folder:</strong> Klik <strong>+ Folder</strong> pada layar Proyek untuk mengelompokkan pekerjaan (terpisah dari folder dokumen bisnis, mendukung Personal maupun Business Profile).</li>
-          <li><strong>Status Kerja:</strong> Setiap proyek mendukung status <em>Draft, Direncanakan, Berjalan, Ditunda, Selesai, atau Dibatalkan</em>.</li>
-          <li><strong>Menu Proyek (⋮):</strong> Gunakan titik tiga pada kartu proyek untuk <strong>Ubah Status</strong>, <strong>Pindah Folder</strong>, atau <strong>Arsipkan / Pulihkan</strong>.</li>
-          <li><strong>Arsip:</strong> Proyek yang diarsipkan tidak terhapus dan dapat dibuka kembali dengan mengaktifkan filter <strong>Arsip</strong>.</li>
-        </ul>
-      </section>
-
-      <section id="bisnis">
-        <h2>3. Business Profile &amp; Anggota Tim</h2>
-        <ul>
-          <li><strong>Tambah &amp; Ubah Role Anggota:</strong> Owner/Admin dapat mengelola anggota melalui menu <strong>Bisnis → Anggota Tim</strong>.</li>
-          <li><strong>Keluar Profil Mandiri:</strong> Anggota non-owner dapat keluar sendiri kapan saja lewat tombol <strong>Keluar Profil</strong> di daftar Anggota Tim (disembunyikan khusus untuk Owner).</li>
-          <li><strong>Notifikasi Tim:</strong> Penambahan anggota maupun perubahan role otomatis mengirim notifikasi FCM ke perangkat Android terkait.</li>
-        </ul>
-        <div class="callout">
-          <strong>Solusi Error 403 saat membuat proyek di Business Profile:</strong><br/>
-          Pembuatan proyek di dalam Business Profile hanya diizinkan untuk role <strong>Owner, Admin, atau Estimator</strong>.
-          Jika role Anda <strong>Finance</strong> atau <strong>Viewer</strong>, ubah dropdown profil atas ke <strong>Akun Utama (Personal)</strong> atau minta Owner/Admin menaikkan role Anda.
+  <div class="container">
+    <section class="hero">
+      <div class="hero-inner">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Dokumentasi &amp; FAQ</span>
+        <h1>Pusat Bantuan Find Estimate FES</h1>
+        <p>Panduan ringkas penggunaan aplikasi estimasi material, varian produk, mata uang, pajak bebas teks, dokumen bisnis, tim, hingga keamanan akun di Android &amp; Windows.</p>
+        <div class="hero-search">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="faqSearch" type="search" placeholder="Cari topik bantuan (mis. pajak, varian, arsip 365, URL server)..." />
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="dokumen">
-        <h2>4. Dokumen Bisnis &amp; Template Form Spesifik</h2>
-        <p>Setiap jenis dokumen memiliki label form dan kolom tabel cetak yang disesuaikan:</p>
-        <table>
-          <thead>
-            <tr>
-              <th>Jenis Dokumen</th>
-              <th>Kolom Input / Tabel Utama</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Kontra Bon (CB)</strong></td>
-              <td>Tanggal Nota / Invoice (dengan pemilih tanggal), No. Invoice / Faktur / Nota, Nilai Total Invoice (Rp) — tanpa kolom Qty.</td>
-            </tr>
-            <tr>
-              <td><strong>Penawaran (Quotation)</strong></td>
-              <td>Uraian / Spesifikasi Pekerjaan, Volume, Satuan, Harga Satuan.</td>
-            </tr>
-            <tr>
-              <td><strong>Invoice / Tagihan</strong></td>
-              <td>Deskripsi Barang / Jasa, Qty, Satuan, Harga Satuan.</td>
-            </tr>
-            <tr>
-              <td><strong>Kuitansi (Receipt)</strong></td>
-              <td>Untuk Pembayaran, Termin / Qty, Ref / Ket., Nilai Pembayaran (dilengkapi baris <em>Terbilang</em>).</td>
-            </tr>
-            <tr>
-              <td><strong>Purchase Order (PO)</strong></td>
-              <td>Nama Barang / Spesifikasi, Qty Pesan, Satuan, Harga Satuan.</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
+    <div class="layout">
+      <aside class="toc" aria-label="Daftar Panduan">
+        <div class="toc-title">Daftar Panduan</div>
+        <a href="#mulai"><span class="toc-num">1</span> Memulai Cepat</a>
+        <a href="#proyek"><span class="toc-num">2</span> Pekerjaan, Folder &amp; Mata Uang</a>
+        <a href="#katalog"><span class="toc-num">3</span> Katalog, Varian &amp; Arsip 365 Hari</a>
+        <a href="#bisnis"><span class="toc-num">4</span> Business Profile &amp; Tim</a>
+        <a href="#dokumen"><span class="toc-num">5</span> Dokumen Bisnis &amp; Kontra Bon</a>
+        <a href="#pajak"><span class="toc-num">6</span> Pajak, Mata Uang &amp; Cetak</a>
+        <a href="#kuota"><span class="toc-num">7</span> Kuota, Iklan Reward &amp; Pro</a>
+        <a href="#chat"><span class="toc-num">8</span> Chat Dukungan &amp; Notifikasi</a>
+        <a href="#keamanan"><span class="toc-num">9</span> Keamanan, Server &amp; Bug</a>
+      </aside>
 
-      <section id="cetak">
-        <h2>5. Pajak, Penomoran &amp; Cetak Rangkap Salinan</h2>
-        <ul>
-          <li><strong>Jenis Pajak:</strong> Pilih <em>Tanpa Pajak, PPN, PPh 21, PPh 23, PPh 4(2), PB1, atau Lainnya</em>. Nama dan persentase pajak (contoh: <code>PPN (11%)</code>, <code>PPh 23 (2%)</code>, <code>PB1 (10%)</code>) tampil otomatis di ketiga template cetak (<strong>Klasik Formal, Modern Teal, Ringkas</strong>).</li>
-          <li><strong>Atur Penomoran:</strong> Klik tombol <strong>Atur Penomoran</strong> di layar Dokumen Bisnis untuk menyesuaikan prefix dan format nomor otomatis.</li>
-          <li><strong>Rangkap Salinan (Copy):</strong> Pada dialog <strong>Opsi Cetak Dokumen</strong>, pilih <em>Hanya Asli</em> atau <em>Asli + 1 / 2 / 3 Salinan</em>. Lembar pertama diberi label <strong>ASLI / ORIGINAL</strong>, sedangkan halaman salinan dipisah otomatis dengan badge &amp; watermark <strong>SALINAN / COPY</strong>.</li>
-        </ul>
-      </section>
+      <main id="docMain">
+        <section class="doc-card" id="mulai">
+          <div class="sec-head"><span class="sec-badge">1</span><h2>Memulai Cepat</h2></div>
+          <ul>
+            <li><strong>Android &amp; Windows:</strong> Masuk menggunakan email terdaftar atau <em>Google Sign-In</em>.</li>
+            <li><strong>Profil Aktif:</strong> Beralih antara <strong>Akun Utama (Personal)</strong> dan <strong>Business Profile</strong> melalui pilihan profil di bagian atas aplikasi.</li>
+            <li><strong>Bahasa &amp; Mata Uang Default:</strong> Di menu <strong>Pengaturan</strong>, Anda dapat mengatur bahasa (Indonesia/English) serta mata uang default untuk input baru.</li>
+            <li><strong>Pembaruan Aplikasi:</strong> Jika versi baru tersedia, banner pembaruan otomatis tampil di bagian atas layar.</li>
+          </ul>
+        </section>
 
-      <section id="kuota">
-        <h2>6. Kuota Free, Iklan Reward &amp; Upgrade Pro</h2>
-        <ul>
-          <li><strong>Kuota Akun Free:</strong> Memiliki batas bulanan untuk proyek dan tiap jenis dokumen bisnis, serta dapat menampilkan iklan AdMob di Android.</li>
-          <li><strong>Bonus +1 Kuota (Iklan) di Android:</strong> Tekan tombol <strong>+1 Kuota (Iklan)</strong> di layar Dokumen Bisnis lalu pilih jenis dokumen yang ingin ditambah (maks. <strong>5× iklan reward per hari</strong> per jenis dokumen). Jika kuota proyek habis, tombol <strong>+1 (Iklan)</strong> juga muncul di pesan peringatan.</li>
-          <li><strong>Upgrade ke Pro:</strong>
-            <ol>
-              <li>Buka tab <strong>Pengaturan</strong> → klik <strong>Ajukan Upgrade Pro</strong>.</li>
-              <li>Pilih paket (<strong>Pro Bulanan</strong> / <strong>Pro Tahunan</strong>), metode pembayaran (transfer/QRIS), isi referensi, lalu kirim.</li>
-              <li>Unggah <strong>bukti bayar</strong> saat status masih <em>pending</em> (bisa dibatalkan kapan saja sebelum diverifikasi).</li>
-              <li>Setelah disetujui Admin, kuota Pro langsung aktif dan bebas iklan.</li>
-            </ol>
-          </li>
-          <li><strong>Pengingat Masa Aktif Pro:</strong> Server mengirim pengingat otomatis (default H-7, H-3, dan saat berakhir) ke perangkat Android yang terhubung.</li>
-        </ul>
-      </section>
+        <section class="doc-card" id="proyek">
+          <div class="sec-head"><span class="sec-badge">2</span><h2>Pekerjaan, Subset, Folder &amp; Mata Uang</h2></div>
+          <ul>
+            <li><strong>Folder &amp; Sub-folder:</strong> Klik <strong>+ Folder</strong> untuk mengelompokkan pekerjaan (terpisah dari folder dokumen bisnis, mendukung Personal maupun Business Profile).</li>
+            <li><strong>Subset Bertingkat:</strong> Setiap item estimasi berada di dalam satu Subset (bisa bertingkat tanpa batas). Gunakan menu titik tiga (⋮) atau klik kanan untuk memindahkan Subset maupun ekspor/cetak per Subset.</li>
+            <li><strong>Kunci Satu Mata Uang (Snapshot):</strong> Setiap pekerjaan menyimpan mata uangnya sendiri saat dibuat. Mengubah mata uang di Pengaturan tidak akan mengubah angka atau simbol pada pekerjaan lama agar perhitungan tidak pernah tercampur lintas mata uang.</li>
+            <li><strong>Status Kerja &amp; Arsip:</strong> Mendukung status <em>Draft, Direncanakan, Berjalan, Ditunda, Selesai, atau Dibatalkan</em>. Pekerjaan yang diarsipkan dapat dibuka kembali lewat filter <strong>Arsip</strong>.</li>
+          </ul>
+        </section>
 
-      <section id="chat">
-        <h2>7. Chat Dukungan, Asisten AI (FAQ) &amp; Notifikasi</h2>
-        <ul>
-          <li><strong>Chat Dua Arah:</strong> Mulai percakapan dari <strong>Pengaturan → Profil &amp; Lokasi</strong>. Dialog chat melakukan <strong>auto-refresh ringan tiap 4 detik</strong> selama jendela terbuka.</li>
-          <li><strong>Asisten AI (FAQ):</strong> Jika tiket masih <em>open</em> dan belum diambil Admin melewati batas waktu (default 60 detik), Asisten AI mengirim balasan awal otomatis. Status tiket <strong>tetap terbuka</strong> dan langsung diteruskan ke Admin begitu tiket diambil.</li>
-          <li><strong>Badge Angka Menu:</strong> Tab <strong>Pengaturan</strong> menampilkan jumlah pesan belum dibaca; tab <strong>Panel Admin</strong> menampilkan jumlah pengajuan upgrade Pro berstatus <em>pending</em>.</li>
-          <li><strong>Heads-up Notification (Android):</strong> Notifikasi pop-up di bagian atas layar aktif baik saat aplikasi dibuka maupun di background. Pastikan izin notifikasi &amp; notifikasi mengambang HP Anda aktif.</li>
-        </ul>
-      </section>
+        <section class="doc-card" id="katalog">
+          <div class="sec-head"><span class="sec-badge">3</span><h2>Katalog Item, Varian &amp; Retensi Arsip 365 Hari</h2></div>
+          <ul>
+            <li><strong>Sistem Induk–Varian:</strong> Satu item katalog dapat memiliki banyak varian (mis. ukuran, profil, warna) dengan harga, SKU, dan foto masing-masing, sementara deskripsi tetap berbagi dari item induk.</li>
+            <li><strong>Import Massal (CSV/XLSX):</strong> Mendukung pengisian beberapa varian sekaligus dengan <code>code</code> induk yang sama serta kolom <code>variant_label</code>, <code>variant_sku</code>, dan <code>order_link</code> (disarankan menambahkan <code>?item=&lt;id&gt;</code> agar langsung menyorot kartu item di katalog GitHub).</li>
+            <li><strong>Arsip 365 Hari &amp; Hapus Permanen:</strong> Item katalog yang diarsipkan akan disimpan selama <strong>365 hari</strong> sebelum dihapus otomatis secara permanen (atau dapat dihapus manual dari tampilan Arsip).</li>
+            <li><strong>Snapshot Tetap Aman:</strong> Menghapus item induk dari katalog <strong>tidak memengaruhi</strong> nama, varian, harga, maupun mata uang pada estimasi pekerjaan dan dokumen bisnis yang sudah dibuat sebelumnya.</li>
+          </ul>
+          <div class="callout info">
+            <strong>Saat Menekan Tombol Order pada Item Arsip / Terhapus:</strong><br/>
+            Jika item estimasi berasal dari produk yang sedang diarsipkan atau sudah dihapus permanen, aplikasi menampilkan peringatan ramah agar Anda mengecek harga serta ketersediaan terbaru ke penjual sebelum membuka tautan.
+          </div>
+        </section>
 
-      <section id="keamanan">
-        <h2>8. Keamanan Akun, Data &amp; Pelaporan Bug</h2>
-        <ul>
-          <li><strong>Keamanan &amp; Perangkat:</strong> Autentikasi menggunakan token <strong>JWT ES256</strong> dengan pengikatan perangkat <strong>DPoP P-256</strong>. Tinjau sesi perangkat dan pengaturan telemetri opsional di <strong>Pengaturan → Keamanan</strong>.</li>
-          <li><strong>Penyimpanan Data:</strong> Foto produk dan dokumen proyek disimpan di folder data persisten yang terpisah dari folder instalasi EXE server.</li>
-          <li><strong>Hapus Akun &amp; Data:</strong> Dapat dilakukan mandiri dari <strong>Pengaturan → Profil &amp; Lokasi</strong>.</li>
-          <li><strong>Cara Melaporkan Bug:</strong> Sertakan platform &amp; versi (Android/Windows), menu terkait, langkah singkat sebelum error, dan teks pesan error lengkap melalui chat dukungan.</li>
-        </ul>
-      </section>
-    </main>
+        <section class="doc-card" id="bisnis">
+          <div class="sec-head"><span class="sec-badge">4</span><h2>Business Profile &amp; Anggota Tim</h2></div>
+          <ul>
+            <li><strong>Tambah &amp; Ubah Role Anggota:</strong> Owner/Admin dapat mengelola anggota melalui menu <strong>Bisnis → Anggota Tim</strong>.</li>
+            <li><strong>Keluar Profil Mandiri:</strong> Anggota non-owner dapat keluar sendiri kapan saja lewat tombol <strong>Keluar Profil</strong> di daftar Anggota Tim (disembunyikan khusus untuk Owner).</li>
+            <li><strong>Notifikasi Tim:</strong> Penambahan anggota maupun perubahan role otomatis mengirim notifikasi FCM ke perangkat Android terkait.</li>
+          </ul>
+          <div class="callout">
+            <strong>Solusi Error 403 saat membuat pekerjaan di Business Profile:</strong><br/>
+            Pembuatan pekerjaan di dalam Business Profile hanya diizinkan untuk role <strong>Owner, Admin, atau Estimator</strong>.
+            Jika role Anda <strong>Finance</strong> atau <strong>Viewer</strong>, ubah dropdown profil atas ke <strong>Akun Utama (Personal)</strong> atau minta Owner/Admin menaikkan role Anda.
+          </div>
+        </section>
+
+        <section class="doc-card" id="dokumen">
+          <div class="sec-head"><span class="sec-badge">5</span><h2>Dokumen Bisnis &amp; Kontra Bon</h2></div>
+          <p>Selama berstatus <strong>Draft</strong>, dokumen masih dapat diedit. Setelah diterbitkan (<strong>Issued</strong>), dokumen dikunci permanen demi integritas pembukuan &amp; audit (koreksi dilakukan melalui revisi).</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Jenis Dokumen</th>
+                  <th>Kolom Input / Tabel Utama</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Kontra Bon (CB)</strong></td>
+                  <td>Tanggal Nota / Invoice (dengan pemilih tanggal), No. Invoice / Faktur / Nota, Nilai Total Invoice — tanpa kolom Qty.</td>
+                </tr>
+                <tr>
+                  <td><strong>Penawaran (Quotation)</strong></td>
+                  <td>Uraian / Spesifikasi Pekerjaan, Volume, Satuan, Harga Satuan.</td>
+                </tr>
+                <tr>
+                  <td><strong>Invoice / Tagihan</strong></td>
+                  <td>Deskripsi Barang / Jasa, Qty, Satuan, Harga Satuan.</td>
+                </tr>
+                <tr>
+                  <td><strong>Kuitansi (Receipt)</strong></td>
+                  <td>Untuk Pembayaran, Termin / Qty, Ref / Ket., Nilai Pembayaran (dilengkapi baris <em>Terbilang</em> untuk Rupiah).</td>
+                </tr>
+                <tr>
+                  <td><strong>Purchase Order (PO)</strong></td>
+                  <td>Nama Barang / Spesifikasi, Qty Pesan, Satuan, Harga Satuan.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="doc-card" id="pajak">
+          <div class="sec-head"><span class="sec-badge">6</span><h2>Pajak Bebas Teks, Mata Uang &amp; Cetak</h2></div>
+          <ul>
+            <li><strong>2 Slot Pajak Opsional (Tanpa Dropdown Kaku):</strong> Saat membuat atau mengedit dokumen, tersedia dua kolom bebas teks yang keduanya boleh dikosongkan:
+              <ul>
+                <li><strong>Pajak Tambah (+):</strong> menambah tagihan (contoh: <code>PPN</code>, <code>VAT</code>, <code>GST</code>, <code>Sales Tax</code>).</li>
+                <li><strong>Pajak Potong (−):</strong> memotong pembayaran / <em>withholding tax</em> (contoh: <code>PPh 21</code>, <code>PPh 23</code>, <code>PPh Final 4(2)</code>, <code>WHT</code>).</li>
+              </ul>
+            </li>
+            <li><strong>Dasar Hitung:</strong> Kedua pajak dihitung dari <strong>Subtotal − Diskon</strong> (tidak saling menumpuk). Jika keduanya diisi, hasil cetak otomatis menampilkan baris <strong>Total Tagihan</strong> di antara pajak tambah dan pajak potong. Nama beserta persentase pajak tampil lengkap pada preview maupun seluruh template cetak (<strong>Klasik Formal, Modern Teal, Ringkas</strong>, dan <strong>Kuitansi</strong>).</li>
+            <li><strong>Mata Uang Global &amp; Meterai:</strong> Dokumen mengunci snapshot simbol &amp; kode mata uang saat dibuat (mendukung <code>IDR</code>, <code>USD</code>, <code>EUR</code>, <code>GBP</code>, <code>SGD</code>, <code>SAR</code>, <code>ILS</code>, <code>JOD</code>, <code>BND</code>, <code>MYR</code>, <code>CNY</code>, <code>JPY</code>, <code>KRW</code>, <code>THB</code>, <code>PHP</code>, atau simbol kustom). Kotak <strong>Meterai Rp10.000</strong> hanya muncul pada dokumen <code>IDR</code> / <code>Rp</code> dengan nilai &ge; Rp5.000.000.</li>
+            <li><strong>Atur Penomoran &amp; Rangkap Salinan:</strong> Sesuaikan prefix/format nomor otomatis lewat <strong>Atur Penomoran</strong>. Pada <strong>Opsi Cetak Dokumen</strong>, pilih <em>Hanya Asli</em> atau <em>Asli + 1 / 2 / 3 Salinan</em> (halaman salinan diberi badge &amp; watermark <strong>SALINAN / COPY</strong>).</li>
+          </ul>
+          <div class="callout info">
+            <strong>Catatan Perpajakan:</strong> Find Estimate FES adalah alat bantu hitung dan pencatatan dokumen, bukan konsultan atau sistem pelaporan pajak resmi. Pengguna bertanggung jawab memastikan ketepatan nama, tarif, dan kepatuhan pajak sesuai yurisdiksi masing-masing.
+          </div>
+        </section>
+
+        <section class="doc-card" id="kuota">
+          <div class="sec-head"><span class="sec-badge">7</span><h2>Kuota Free, Iklan Reward &amp; Upgrade Pro</h2></div>
+          <ul>
+            <li><strong>Kuota Akun Free:</strong> Memiliki batas bulanan untuk pekerjaan dan tiap jenis dokumen bisnis, serta dapat menampilkan iklan AdMob di Android.</li>
+            <li><strong>Bonus +1 Kuota (Iklan) di Android:</strong> Tekan tombol <strong>+1 Kuota (Iklan)</strong> di layar Dokumen Bisnis lalu pilih jenis dokumen yang ingin ditambah (maks. <strong>5× iklan reward per hari</strong> per jenis dokumen). Jika kuota pekerjaan habis, tombol <strong>+1 (Iklan)</strong> juga muncul di pesan peringatan.</li>
+            <li><strong>Upgrade ke Pro:</strong>
+              <ol>
+                <li>Buka tab <strong>Pengaturan</strong> → klik <strong>Ajukan Upgrade Pro</strong>.</li>
+                <li>Pilih paket (<strong>Pro Bulanan</strong> / <strong>Pro Tahunan</strong>), metode pembayaran (transfer/QRIS), isi referensi, lalu kirim.</li>
+                <li>Unggah <strong>bukti bayar</strong> saat status masih <em>pending</em> (bisa dibatalkan kapan saja sebelum diverifikasi).</li>
+                <li>Setelah disetujui Admin, kuota Pro langsung aktif dan bebas iklan.</li>
+              </ol>
+            </li>
+            <li><strong>Pengingat Masa Aktif Pro:</strong> Server mengirim pengingat otomatis (default H-7, H-3, dan saat berakhir) ke perangkat Android yang terhubung.</li>
+          </ul>
+        </section>
+
+        <section class="doc-card" id="chat">
+          <div class="sec-head"><span class="sec-badge">8</span><h2>Chat Dukungan, Asisten AI (FAQ) &amp; Notifikasi</h2></div>
+          <ul>
+            <li><strong>Chat Dua Arah:</strong> Mulai percakapan dari <strong>Pengaturan → Profil &amp; Lokasi</strong>. Dialog chat melakukan <strong>auto-refresh ringan tiap 4 detik</strong> selama jendela terbuka.</li>
+            <li><strong>Asisten AI (FAQ):</strong> Jika tiket masih <em>open</em> dan belum diambil Admin melewati batas waktu (default 60 detik), Asisten AI mengirim balasan awal otomatis. Status tiket <strong>tetap terbuka</strong> dan langsung diteruskan ke Admin begitu tiket diambil.</li>
+            <li><strong>Badge Angka Menu:</strong> Tab <strong>Pengaturan</strong> menampilkan jumlah pesan belum dibaca; tab <strong>Panel Admin</strong> menampilkan jumlah pengajuan upgrade Pro berstatus <em>pending</em>.</li>
+            <li><strong>Heads-up Notification (Android):</strong> Notifikasi pop-up aktif saat aplikasi dibuka maupun di background. Pastikan izin notifikasi &amp; notifikasi mengambang HP Anda aktif.</li>
+          </ul>
+        </section>
+
+        <section class="doc-card" id="keamanan">
+          <div class="sec-head"><span class="sec-badge">9</span><h2>Keamanan Akun, Pengaturan Server &amp; Pelaporan Bug</h2></div>
+          <ul>
+            <li><strong>Keamanan &amp; Perangkat:</strong> Autentikasi menggunakan token <strong>JWT ES256</strong> dengan pengikatan perangkat <strong>DPoP P-256</strong>. Tinjau sesi perangkat dan pengaturan telemetri opsional di <strong>Pengaturan → Keamanan</strong>.</li>
+            <li><strong>Pengaturan URL Server (Khusus Klien/Admin):</strong> Ketuk cepat <strong>5×</strong> pada judul <strong>Find Estimate FES</strong> di layar Login atau teks <strong>Versi terinstal: v...</strong> di Pengaturan untuk mengganti alamat server (atau kembali ke default build via tombol <em>Reset Default</em>). Demi keamanan, sesi login otomatis dibersihkan setiap kali URL diubah.</li>
+            <li><strong>Penyimpanan Data &amp; Hapus Akun:</strong> Foto produk dan dokumen proyek disimpan di folder data persisten terpisah. Penghapusan akun &amp; data dapat dilakukan mandiri dari <strong>Pengaturan → Profil &amp; Lokasi</strong>.</li>
+            <li><strong>Cara Melaporkan Bug:</strong> Sertakan platform &amp; versi (Android/Windows), menu terkait, langkah singkat sebelum error, dan teks pesan error lengkap melalui chat dukungan.</li>
+          </ul>
+        </section>
+
+        <div class="empty-search" id="emptySearch">
+          <strong>Topik tidak ditemukan.</strong><br>
+          Coba kata kunci lain seperti <em>pajak</em>, <em>varian</em>, <em>arsip</em>, <em>pro</em>, atau <em>server</em>.
+        </div>
+      </main>
+    </div>
   </div>
 
   <footer>
-    Find Estimate FES &bull; Dokumentasi Bantuan Publik
+    <div class="footer-inner">
+      <div><strong>Find Estimate FES</strong> &bull; Dokumentasi Bantuan Publik</div>
+      <div class="footer-links">
+        <a href="https://findestimate.github.io/">Home</a>
+        <a href="https://findestimate.github.io/katalog-robotik-cnc/">Katalog Robotik &amp; CNC</a>
+      </div>
+    </div>
   </footer>
+
+  <script>
+    const searchInput = document.getElementById("faqSearch");
+    const sections = [...document.querySelectorAll("section.doc-card")];
+    const tocLinks = [...document.querySelectorAll(".toc a")];
+    const emptyBox = document.getElementById("emptySearch");
+
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+      sections.forEach(sec => {
+        const match = !q || sec.textContent.toLowerCase().includes(q);
+        sec.classList.toggle("hidden-by-search", !match);
+        if (match) visible++;
+      });
+      emptyBox.style.display = visible === 0 ? "block" : "none";
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      const active = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (!active) return;
+      const id = active.target.id;
+      tocLinks.forEach(link => {
+        link.classList.toggle("current", link.getAttribute("href") === `#${id}`);
+      });
+    }, { rootMargin: "-20% 0px -65% 0px", threshold: 0 });
+
+    sections.forEach(sec => observer.observe(sec));
+  </script>
 </body>
 </html>
